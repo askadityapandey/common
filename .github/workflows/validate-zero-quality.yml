@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: f44db780dffd3347db428ea23f74d2227524641c
+          ref: 46f23be85de8bf46fc7ba05f0af32a1f721a5403
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
@@ -26,7 +26,7 @@ jobs:
           cat baseline.log
           test "$status" -ne 0
           grep -q 'expected NegotiateAccept' baseline.log
-          git restore --source=f44db780dffd3347db428ea23f74d2227524641c -- expfmt/encode.go
+          git restore --source=46f23be85de8bf46fc7ba05f0af32a1f721a5403 -- expfmt/encode.go
       - name: Repository tests, lint, and style
         run: |
           make test
