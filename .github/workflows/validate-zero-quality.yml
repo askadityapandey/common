@@ -10,12 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 46f23be85de8bf46fc7ba05f0af32a1f721a5403
+          ref: 13804e9e1523c3bc17415875efd3f35e6d43e854
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: 1.27.x
+      - name: Verify documented fallback on the original PR implementation
+        run: |
+          git restore --source=46f23be85de8bf46fc7ba05f0af32a1f721a5403 -- expfmt/encode.go
+          go test ./expfmt -run 'TestNegotiateAccept/(zero_quality_OpenMetrics_with_wildcard|zero_quality_text_can|zero_quality_clause_does)' -count=1 -v
+          git restore --source=13804e9e1523c3bc17415875efd3f35e6d43e854 -- expfmt/encode.go
       - name: Reproduce rejected format selection
         run: |
           git restore --source=101a762ecf48def6bc26f9d0a876690443472dfe -- expfmt/encode.go
@@ -26,7 +31,7 @@ jobs:
           cat baseline.log
           test "$status" -ne 0
           grep -q 'expected NegotiateAccept' baseline.log
-          git restore --source=46f23be85de8bf46fc7ba05f0af32a1f721a5403 -- expfmt/encode.go
+          git restore --source=13804e9e1523c3bc17415875efd3f35e6d43e854 -- expfmt/encode.go
       - name: Repository tests, lint, and style
         run: |
           make test
